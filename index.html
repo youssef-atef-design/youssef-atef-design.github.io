@@ -179,6 +179,8 @@ h2{margin:10px 0 0;font-family:var(--display);font-weight:800;font-size:clamp(32
 .portrait-tag{position:absolute;bottom:22px;inset-inline-start:-12px;display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;background:rgba(8,5,6,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.14);font-family:var(--brand);font-weight:700;font-size:12px;letter-spacing:.02em;direction:ltr;white-space:nowrap;transform:rotate(-2.5deg)}
 .about-text{display:flex;flex-direction:column;align-items:flex-start;gap:18px;min-width:0}
 .about-text h2{margin:0}
+.job{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:10px 16px;border-radius:14px;border:1px solid var(--line-2);border-inline-start:3px solid var(--accent);background:var(--panel);font-size:15px;color:var(--muted)}
+.job b{font-family:var(--brand);font-weight:700;font-size:14px;color:var(--fg)}
 .about-text p{margin:0;color:var(--muted);font-size:17px;max-width:54ch}
 .tools-row{display:flex;flex-wrap:wrap;gap:8px}
 .tool{font-family:var(--mono);font-size:12px;padding:6px 12px;border-radius:999px;border:1px solid var(--line-2);color:var(--fg);direction:ltr}
@@ -218,6 +220,10 @@ h2{margin:10px 0 0;font-family:var(--display);font-weight:800;font-size:clamp(32
 .cta-box::before{content:"";position:absolute;inset:-35% -10% auto;height:130%;z-index:-1;filter:blur(24px);background:radial-gradient(45% 50% at 30% 32%,var(--glow-2),transparent 70%),radial-gradient(45% 50% at 70% 30%,var(--glow),transparent 70%)}
 .cta-box h2{margin:0;max-width:18ch}
 .cta-box p{margin:0;color:var(--muted);max-width:52ch}
+.cta-text{display:flex;flex-direction:column;align-items:center;gap:18px;min-width:0}
+.cta-img{display:block;width:min(100%,420px);height:auto;border-radius:24px;border:1px solid rgba(255,255,255,.14);box-shadow:0 40px 80px -34px rgba(0,0,0,.95)}
+@media (min-width:901px){.cta-box{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,5vw,72px);text-align:start;padding:clamp(36px,4.5vw,60px)}.cta-text{align-items:flex-start}.cta-img{justify-self:end}}
+@media (max-width:900px){.cta-box{gap:36px}}
 .wa-big{display:inline-flex;align-items:center;gap:16px;margin-top:8px;padding:16px 30px 16px 22px;border-radius:999px;background:var(--wa);color:var(--wa-ink);text-decoration:none;box-shadow:0 22px 50px -18px rgba(37,211,102,.65);transition:transform .2s}
 [dir="rtl"] .wa-big{padding:16px 22px 16px 30px}
 .wa-big:hover{transform:translateY(-3px) scale(1.01)}
@@ -293,8 +299,8 @@ dialog.lb::backdrop{background:rgba(5,3,4,.92)}
 @media (max-width:900px){.nle{grid-template-columns:minmax(0,1fr)}}
 .tool{font-family:var(--body);font-size:13px;direction:inherit}
 .revs{columns:3 300px;column-gap:18px}
-.revs figure{margin:0 0 18px;break-inside:avoid;border-radius:20px;overflow:hidden;border:1px solid var(--line-2);background:#F5F1EA;transition:transform .35s,border-color .3s}
-.revs figure:hover{transform:translateY(-4px);border-color:var(--accent)}
+.revs figure{margin:0 0 18px;break-inside:avoid;transition:transform .35s}
+.revs figure:hover{transform:translateY(-4px)}
 .revs img{display:block;width:100%;height:auto}
 .lb-stage{height:auto;aspect-ratio:auto;background:none;border-radius:14px}
 .lb-stage img{display:block;width:min(var(--mw),92vw,calc(86vh * var(--ar)));height:auto}
@@ -382,6 +388,7 @@ dialog.lb::backdrop{background:rgba(5,3,4,.92)}
       <div class="about-text">
         <span class="label eyebrow">About</span>
         <h2 data-i18n="aboutTitle"></h2>
+        <div class="job"><span data-i18n="aboutJob"></span> <b dir="ltr">GDS Marketing Agency</b></div>
         <p data-i18n="aboutP1"></p>
         <p data-i18n="aboutP2"></p>
         <div class="tools-row" id="tags"></div>
@@ -429,11 +436,11 @@ dialog.lb::backdrop{background:rgba(5,3,4,.92)}
         <p class="sec-sub" data-i18n="revSub"></p>
       </div></div>
       <div class="revs">
-        <figure><img src="reviews/r2.webp" width="965" height="795" loading="lazy" alt="بصراحه بسم الله ما شاء الله عليك شغلك ولا غلطه حقيقي ومن ايام جلوي كنت باخد بالي انك صبور جدا ف موضوع التعديلات و بالك طويل. و الديزاينات لا خلاف عليها، برافو عليك انت شاطر جدا"></figure>
-        <figure><img src="reviews/r1.webp" width="950" height="756" loading="lazy" alt="Menna Salloum: الشغل ممتاز طبعا وفاهم دماغنا بصراحه، افضل ديزاينر اشتغلنا معاه بجد. بالتوفيق دايما يارب"></figure>
-        <figure><img src="reviews/r3.webp" width="950" height="772" loading="lazy" alt="Menna Elfr3ony: ماشاء الله شغلك جميل والديزاينات مختلفه وحلوه اوي وتريندي. Keep going"></figure>
-        <figure><img src="reviews/r4.webp" width="950" height="705" loading="lazy" alt="هدير جلوي: ماشاء الله علي شغلك والله بجد مش محتاج كلام"></figure>
-        <figure><img src="reviews/r5.webp" width="875" height="645" loading="lazy" alt="كله تمام والله، بتطلعلنا شغل ولا غلطه بجد تسلم ايدك"></figure>
+        <figure><img src="reviews/c1.webp" width="949" height="699" loading="lazy" alt="ماشاء الله شغل جميل جدا وباين انه متعوب فيه، حتي التعديلات اللي بنطلبها بتتنفذ زي الي ف بالنا بالظبط، وكل ديزاين بيبقا أجمل من التاني وفي تطوير اكتر ماشاء الله. اللهم بارك بجد ربنا يحسن م بين أيديكم"></figure>
+        <figure><img src="reviews/c2.webp" width="906" height="344" loading="lazy" alt="الشغل ممتاز طبعا وفاهم دماغنا بصراحه، افضل ديزاينر اشتغلنا معاه بجد. بالتوفيق دايما يارب"></figure>
+        <figure><img src="reviews/c3.webp" width="956" height="344" loading="lazy" alt="ماشاء الله شغلك جميل والديزاينات مختلفه وحلوه اوي وتريندي. Keep going"></figure>
+        <figure><img src="reviews/c4.webp" width="876" height="314" loading="lazy" alt="كله تمام والله، بتطلعلنا شغل ولا غلطه بجد تسلم ايدك"></figure>
+        <figure><img src="reviews/c5.webp" width="956" height="282" loading="lazy" alt="ماشاء الله علي شغلك والله بجد مش محتاج كلام"></figure>
       </div>
     </div>
   </section>
@@ -452,11 +459,14 @@ dialog.lb::backdrop{background:rgba(5,3,4,.92)}
   <section id="contact" class="sec">
     <div class="wrap">
       <div class="cta-box">
+        <div class="cta-text">
         <span class="label eyebrow">Contact</span>
         <h2 data-i18n="ctaTitle"></h2>
         <p data-i18n="ctaP"></p>
         <a class="wa-big wa-general" href="https://wa.me/201210529751" target="_blank" rel="noopener"><svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3c.2-.4.2-.9.1-1-.1-.1-.2-.2-.5-.3Z"/></svg><span class="t"><small data-i18n="waChat"></small><b id="waNum">+20 121 052 9751</b></span></a>
         <button class="copy" type="button" id="copyBtn" data-i18n="copyNum"></button>
+        </div>
+        <img class="cta-img" src="desk.webp" width="1080" height="1350" loading="lazy" decoding="async" alt="يوسف عاطف - محاول اليوم فارس الكد">
       </div>
     </div>
   </section>
@@ -495,7 +505,7 @@ const T={
   thesis:"بصمم بوستات <mark>توصّل</mark><br>إحساس البراند",
   lead:"تصميمات سوشيال ميديا وهوية بصرية لأصحاب المشاريع والبراندات، بخبرة في السوق السعودي والإماراتي والمصري.",
   waShort:"واتساب",ctaWork:"شوف الشغل",stYears:"سنين خبرة",clientsLabel:"اشتغلت مع",
-  aboutTitle:"أنا يوسف عاطف",aboutP1:"مصمم جرافيك، خبرة 5 سنين. التصميم الحقيقي هو اللي بيوصّل إحساس البراند، وعندي خبرة حقيقية في تقديم الحلول البصرية في السوق السعودي والإماراتي والمصري.",
+  aboutTitle:"أنا يوسف عاطف",aboutJob:"حاليًا جرافيك ديزاينر في",aboutP1:"مصمم جرافيك، خبرة 5 سنين. التصميم الحقيقي هو اللي بيوصّل إحساس البراند، وعندي خبرة حقيقية في تقديم الحلول البصرية في السوق السعودي والإماراتي والمصري.",
   aboutP2:"بساعد أصحاب المشاريع والبراندات يظهروا بشكل احترافي، من خلال هوية بصرية وسوشيال ميديا ديزاينز تعبر عنهم وعن روح البراند. هدفي إن كل تصميم يكون له معنى ويحقق هدفه.",
   tags:["سوشيال ميديا ديزاين","هوية بصرية","السعودية","الإمارات","مصر"],waChat:"كلّمني على واتساب",
   workTitle:"الشغل",workSub:"دوس على أي تصميم تشوفه كامل.",more:"شوف كمان",
@@ -508,7 +518,7 @@ const T={
   thesis:"I design posts that <mark>carry</mark><br>the feel of your brand",
   lead:"Social media design and visual identity for business owners and brands, with experience in the Saudi, Emirati and Egyptian markets.",
   waShort:"WhatsApp",ctaWork:"See the work",stYears:"years of experience",clientsLabel:"Worked with",
-  aboutTitle:"I'm Youssef Atef",aboutP1:"A graphic designer with 5 years of experience. Real design is what gets a brand's feeling across, and I've built visual solutions for the Saudi, Emirati and Egyptian markets.",
+  aboutTitle:"I'm Youssef Atef",aboutJob:"Currently a graphic designer at",aboutP1:"A graphic designer with 5 years of experience. Real design is what gets a brand's feeling across, and I've built visual solutions for the Saudi, Emirati and Egyptian markets.",
   aboutP2:"I help business owners and brands look professional through visual identity and social media designs that express who they are. My goal is for every design to mean something and do its job.",
   tags:["Social media design","Visual identity","Saudi Arabia","UAE","Egypt"],waChat:"Message me on WhatsApp",
   workTitle:"Work",workSub:"Tap any design to see it in full.",more:"Show more",
